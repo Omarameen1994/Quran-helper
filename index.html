@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="مساعد حفظ القرآن الكريم - أداة تفاعلية للحفظ والمراجعة والاختبار والبحث">
+<title>مُحفِّظ - مساعد حفظ القرآن الكريم</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark">﷽</span>
+      <h1>مُحفِّظ</h1>
+      <span class="brand-sub">مساعد حفظ القرآن الكريم</span>
+    </div>
+
+    <nav class="header-nav">
+      <button class="nav-btn" data-view="reader">📖 القارئ</button>
+      <button class="nav-btn" data-view="review">🔁 المراجعة</button>
+      <button class="nav-btn" data-view="quiz">🎯 الاختبار</button>
+      <button class="nav-btn" data-view="search">🔍 البحث</button>
+      <button class="nav-btn" data-view="stats">📊 الإحصائيات</button>
+      <button class="nav-btn" data-view="wird">🌙 الورد</button>
+    </nav>
+  </div>
+</header>
+
+<main class="app-main">
+
+  <!-- ===================== READER VIEW ===================== -->
+  <section class="view view-reader active" id="view-reader">
+
+    <aside class="reader-sidebar">
+      <div class="sidebar-section">
+        <label for="surah-select">السورة</label>
+        <select id="surah-select" class="select-control"></select>
+
+        <div class="row-2">
+          <div>
+            <label for="ayah-from">من الآية</label>
+            <select id="ayah-from" class="select-control"></select>
+          </div>
+          <div>
+            <label for="ayah-to">إلى الآية</label>
+            <select id="ayah-to" class="select-control"></select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <button class="btn btn-ghost" id="full-surah-btn">السورة كاملة</button>
+          <button class="btn btn-primary" id="load-range-btn">عرض</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>أوضاع الإخفاء</h3>
+        <div class="mode-buttons">
+          <button class="mode-btn active" data-mode="show-all">إظهار الكل</button>
+          <button class="mode-btn" data-mode="hide-all">إخفاء الكل</button>
+          <button class="mode-btn" data-mode="first-word">أول كلمة فقط</button>
+          <button class="mode-btn" data-mode="first-letter">أول حرف فقط</button>
+          <button class="mode-btn" data-mode="one-word">كلمة واحدة فقط</button>
+          <button class="mode-btn" data-mode="hide-evens">إخفاء الزوجي</button>
+          <button class="mode-btn" data-mode="blur">ضباب تدريجي</button>
+        </div>
+
+        <div class="reveal-controls">
+          <button class="btn btn-ghost" id="reveal-next-word">⬅ الكلمة التالية</button>
+          <button class="btn btn-ghost" id="reveal-next-ayah">⬅ الآية التالية</button>
+          <button class="btn btn-ghost" id="hint-btn">💡 تلميح</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>التلاوة</h3>
+        <div class="audio-controls">
+          <select id="reciter-select" class="select-control">
+            <option value="Alafasy_128kbps">مشاري العفاسي</option>
+            <option value="Husary_128kbps">محمود الحصري</option>
+            <option value="Abdul_Basit_Murattal_192kbps">عبد الباسط</option>
+            <option value="Minshawy_Murattal_128kbps">محمد المنشاوي</option>
+            <option value="Sudais_192kbps">عبد الرحمن السديس</option>
+            <option value="Maher_AlMuaiqly_64kbps">ماهر المعيقلي</option>
+          </select>
+          <div class="audio-buttons">
+            <button class="btn btn-icon" id="audio-play">▶</button>
+            <button class="btn btn-icon" id="audio-pause">⏸</button>
+            <button class="btn btn-icon" id="audio-stop">⏹</button>
+            <button class="btn btn-icon" id="audio-repeat">🔁</button>
+          </div>
+          <label class="check-line">
+            <input type="checkbox" id="follow-audio" checked>
+            تظليل الآية أثناء التلاوة
+          </label>
+          <label class="check-line">
+            <input type="checkbox" id="loop-audio">
+            تكرار المقطع تلقائياً
+          </label>
+        </div>
+      </div>
+
+      <div class="sidebar-section rate-section">
+        <h3>تقدير حفظي</h3>
+        <p class="hint-text">اضغط على رقم آية أو أي كلمة في النص لاختيارها، ثم قيّم حفظك:</p>
+        <div class="rate-display" id="rate-display">
+          <p class="rate-empty">— لم تختر آية بعد —</p>
+        </div>
+        <div class="rating-buttons rating-3">
+          <button class="rate-btn rate-mastered" data-rate="mastered" disabled>✓ متقن</button>
+          <button class="rate-btn rate-good" data-rate="good" disabled>● جيد</button>
+          <button class="rate-btn rate-forgot" data-rate="forgot" disabled>✗ نسيت</button>
+        </div>
+        <p class="rate-current-status" id="rate-current-status"></p>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>إعدادات العرض</h3>
+        <label class="check-line">
+          <input type="checkbox" id="show-ayah-numbers" checked>
+          أرقام الآيات
+        </label>
+        <label class="check-line">
+          <input type="checkbox" id="show-bismillah" checked>
+          البسملة
+        </label>
+        <label class="font-size-control">
+          حجم الخط
+          <input type="range" id="font-size-range" min="20" max="56" value="34">
+        </label>
+        <label class="font-size-control">
+          المسافة بين السطور
+          <input type="range" id="line-height-range" min="150" max="280" value="220">
+        </label>
+        <label class="font-size-control">
+          عدد الآيات في الصفحة
+          <input type="range" id="page-size-range" min="3" max="20" value="8">
+        </label>
+        <label class="check-line">
+          <input type="checkbox" id="theme-toggle">
+          الوضع الليلي
+        </label>
+      </div>
+    </aside>
+
+    <div class="reader-main">
+      <div class="reader-toolbar">
+        <button class="btn btn-ghost" id="prev-page-btn" title="الصفحة السابقة">→ سابقة</button>
+        <span class="reader-info" id="reader-info">اختر سورة للبدء</span>
+        <span class="page-indicator" id="page-indicator"></span>
+        <button class="btn btn-ghost" id="next-page-btn" title="الصفحة التالية">تالية ←</button>
+      </div>
+
+      <div class="mushaf-page" id="mushaf-page">
+        <div class="welcome-card">
+          <h2>مرحباً بك في مُحفِّظ</h2>
+          <p>أداة تفاعلية لحفظ القرآن الكريم.</p>
+          <ul class="welcome-list">
+            <li>✨ نص عثماني تفاعلي مع نظام صفحات</li>
+            <li>👁️ سبعة أوضاع للإخفاء والكشف</li>
+            <li>🔊 تلاوة بأشهر القراء + تظليل الآية</li>
+            <li>🏷️ تصنيف الحفظ بثلاث درجات (متقن / جيد / نسيت)</li>
+            <li>🎯 وضعا اختبار: كتابة + مصحفي مع كشف الآيات</li>
+            <li>🔍 بحث ذكي مرن (يتجاوز التشكيل)</li>
+            <li>🔥 خريطة حرارية لتتبع الإتقان</li>
+            <li>🌙 ورد يومي بأربع وحدات: آيات / أجزاء / أرباع / سور</li>
+            <li>💾 حفظ محلي تلقائي — بياناتك لا تُغادر متصفحك</li>
+          </ul>
+          <p class="welcome-hint">ابدأ باختيار سورة من اليمين 👈</p>
+        </div>
+      </div>
+
+      <div class="status-bar" id="status-bar"></div>
+    </div>
+
+  </section>
+
+  <!-- ===================== REVIEW VIEW ===================== -->
+  <section class="view view-review" id="view-review">
+    <div class="centered-panel">
+      <h2>🔁 الآيات المُصنَّفة</h2>
+      <p class="panel-sub">كل ما صنّفته يظهر هنا، مرتباً من الفاتحة إلى الناس. يمكنك تصفية الآيات بالضغط على درجة، ونقل الآية بين الدرجات.</p>
+
+      <div class="review-filter">
+        <button class="filter-btn active" data-filter="all">الكل (<span id="cnt-all">0</span>)</button>
+        <button class="filter-btn" data-filter="mastered">✓ متقن (<span id="cnt-mastered">0</span>)</button>
+        <button class="filter-btn" data-filter="good">● جيد (<span id="cnt-good">0</span>)</button>
+        <button class="filter-btn" data-filter="forgot">✗ نسيت (<span id="cnt-forgot">0</span>)</button>
+      </div>
+
+      <div class="review-list" id="review-list">
+        <p class="empty-msg">لم تصنّف آيات بعد. ابدأ من تبويب <b>القارئ</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUIZ VIEW ===================== -->
+  <section class="view view-quiz" id="view-quiz">
+    <div class="centered-panel">
+      <h2>🎯 الاختبار</h2>
+
+      <div class="quiz-mode-tabs">
+        <button class="qmode-btn active" data-qmode="write">كتابة الآية التالية</button>
+        <button class="qmode-btn" data-qmode="reveal">تسميع مع الكشف</button>
+      </div>
+
+      <!-- ========== Mode 1: Writing ========== -->
+      <div class="quiz-block" id="quiz-write">
+        <p class="panel-sub">سأعرض عليك آية، اكتب أو تذكّر بداية الآية التي تليها.</p>
+
+        <div class="quiz-scope-tabs">
+          <button class="qscope-btn active" data-target="quiz-write" data-scope="surah">📖 بالسورة</button>
+          <button class="qscope-btn" data-target="quiz-write" data-scope="juz">📚 بالجزء</button>
+        </div>
+
+        <div class="quiz-controls">
+          <label class="qw-scope-surah">
+            السورة
+            <select id="quiz-surah" class="select-control"></select>
+          </label>
+          <label class="qw-scope-juz" hidden>
+            الجزء
+            <select id="quiz-juz" class="select-control"></select>
+          </label>
+          <label>
+            بعد الإجابة:
+            <select id="quiz-advance-mode" class="select-control">
+              <option value="manual">انتقال يدوي (زر التالي)</option>
+              <option value="auto" selected>انتقال تلقائي</option>
+            </select>
+          </label>
+          <label id="quiz-delay-wrap">
+            ثوانٍ قبل التالي
+            <input type="number" id="quiz-delay" min="1" max="20" value="3" class="num-input">
+          </label>
+          <button class="btn btn-primary" id="quiz-start">ابدأ</button>
+        </div>
+
+        <div class="quiz-card" id="quiz-card" hidden>
+          <div class="quiz-prompt-label">الآية المعروضة:</div>
+          <div class="quiz-prompt mushaf-text" id="quiz-prompt"></div>
+
+          <div class="quiz-input-wrap">
+            <label for="quiz-input">اكتب بداية الآية التالية:</label>
+            <input type="text" id="quiz-input" class="quiz-input" dir="rtl" autocomplete="off" spellcheck="false">
+          </div>
+
+          <div class="quiz-actions">
+            <button class="btn btn-primary" id="quiz-check">تحقق</button>
+            <button class="btn btn-ghost" id="quiz-skip">تخطي وكشف</button>
+            <button class="btn btn-ghost" id="quiz-next" hidden>السؤال التالي ←</button>
+          </div>
+
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+          <div class="quiz-countdown" id="quiz-countdown"></div>
+
+          <div class="quiz-score">
+            صحيح: <span id="quiz-correct">0</span> | خطأ: <span id="quiz-wrong">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== Mode 2: Reveal-style ========== -->
+      <div class="quiz-block" id="quiz-reveal" hidden>
+        <p class="panel-sub">يعرض بداية الآية ثم يمكنك كشف الآيات التالية وتقييم إتقانك. يعيد ما لم تتقنه في جولات مراجعة.</p>
+
+        <div class="quiz-setup" id="quiz-reveal-setup">
+          <div class="quiz-scope-tabs">
+            <button class="qscope-btn active" data-target="quiz-reveal" data-scope="surah">📖 بالسورة</button>
+            <button class="qscope-btn" data-target="quiz-reveal" data-scope="juz">📚 بالجزء</button>
+          </div>
+          <div class="quiz-setup-grid">
+            <label class="qr-scope-surah">من سورة
+              <select id="qr-from" class="select-control"></select>
+            </label>
+            <label class="qr-scope-surah">إلى سورة
+              <select id="qr-to" class="select-control"></select>
+            </label>
+            <label class="qr-scope-juz" hidden>من جزء
+              <select id="qr-juz-from" class="select-control"></select>
+            </label>
+            <label class="qr-scope-juz" hidden>إلى جزء
+              <select id="qr-juz-to" class="select-control"></select>
+            </label>
+            <label>عدد الأسئلة
+              <input type="number" id="qr-count" min="1" max="500" value="10" class="num-input full">
+            </label>
+            <label>نمط الأسئلة
+              <select id="qr-mode" class="select-control">
+                <option value="random" selected>عشوائي موزَّع</option>
+                <option value="sequential">تسلسلي</option>
+              </select>
+            </label>
+            <label>عدد آيات البداية
+              <input type="number" id="qr-start-lines" min="1" max="5" value="1" class="num-input full">
+            </label>
+            <label class="check-line">
+              <input type="checkbox" id="qr-hide-meta">
+              إخفاء اسم السورة ورقم الآية
+            </label>
+          </div>
+          <button class="btn btn-primary" id="qr-start">ابدأ الاختبار</button>
+          <p class="hint-text" id="qr-error" style="color:var(--red);min-height:18px;"></p>
+        </div>
+
+        <div class="quiz-stage" id="qr-stage" hidden>
+          <div class="qr-topbar">
+            <span class="pill">السؤال <b id="qr-idx">1</b> / <b id="qr-tot">10</b></span>
+            <span class="pill" id="qr-round-pill" hidden>جولة <b id="qr-round">1</b> — متبقٍّ <b id="qr-round-left">0</b></span>
+            <span class="pill">المكشوف: <b id="qr-revealed">0</b></span>
+          </div>
+          <div class="qr-progress"><div id="qr-progress-bar"></div></div>
+          <div class="qr-meta" id="qr-meta">—</div>
+          <div class="ayah-stage mushaf-text" id="qr-stage-text"></div>
+          <div class="quiz-actions qr-actions">
+            <button class="btn btn-dark" id="qr-next">كشف الآية التالية ▸</button>
+            <button class="btn btn-ghost" id="qr-hide">◂ إخفاء آخر</button>
+            <button class="btn btn-ghost" id="qr-five">كشف 5</button>
+            <button class="btn btn-success" id="qr-mastered">✓ أتقنت</button>
+            <button class="btn btn-warning" id="qr-not-mastered">↻ لم أتقن</button>
+            <button class="btn btn-danger" id="qr-end">إنهاء</button>
+          </div>
+          <div class="qr-stats">
+            <span>المنقضي: <b id="qr-elapsed">0</b> ث</span>
+            <span>أُجيب: <b id="qr-done">0</b></span>
+            <span>قائمة المراجعة: <b id="qr-queue">0</b></span>
+          </div>
+        </div>
+
+        <div class="quiz-result" id="qr-result" hidden>
+          <h3>انتهى الاختبار 🎉</h3>
+          <div class="qr-final-stats" id="qr-final-stats"></div>
+          <button class="btn btn-primary" id="qr-restart">اختبار جديد</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SEARCH VIEW ===================== -->
+  <section class="view view-search" id="view-search">
+    <div class="centered-panel">
+      <h2>🔍 البحث في القرآن</h2>
+      <p class="panel-sub">بحث ذكي مرن — يتجاوز التشكيل والاختلافات الإملائية البسيطة (إ/أ/آ/ا، ى/ي، ة/ه).</p>
+
+      <div class="search-bar">
+        <input type="text" id="search-input" class="search-input" placeholder="اكتب كلمة أو جزءاً من آية..." dir="rtl">
+        <button class="btn btn-primary" id="search-btn">بحث</button>
+        <button class="btn btn-ghost" id="search-clear">مسح</button>
+      </div>
+
+      <p class="search-status" id="search-status"></p>
+
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </section>
+
+  <!-- ===================== STATS VIEW ===================== -->
+  <section class="view view-stats" id="view-stats">
+    <div class="centered-panel">
+      <h2>📊 إحصائيات الحفظ</h2>
+
+      <div class="stats-grid stats-grid-3">
+        <div class="stat-tile stat-mastered">
+          <div class="stat-value" id="stat-mastered">0</div>
+          <div class="stat-sub" id="stat-mastered-sub">من 6236 آية</div>
+          <div class="stat-label">✓ متقن</div>
+        </div>
+        <div class="stat-tile stat-good">
+          <div class="stat-value" id="stat-good">0</div>
+          <div class="stat-sub">آية</div>
+          <div class="stat-label">● متوسط (جيد)</div>
+        </div>
+        <div class="stat-tile stat-forgot">
+          <div class="stat-value" id="stat-forgot">0</div>
+          <div class="stat-sub" id="stat-forgot-sub">من المتبقي</div>
+          <div class="stat-label">✗ قيد المراجعة (نسيت)</div>
+        </div>
+      </div>
+
+      <h3>الخريطة الحرارية للحفظ (114 سورة)</h3>
+      <p class="panel-sub">الأخضر الغامق = نسبة إتقان أعلى | الأحمر = نسبة "نسيت" أعلى | الأصفر = جيد | الفاتح = لم يصنَّف. مرّر الفأرة لمعرفة الإحصاء، اضغط للذهاب للسورة.</p>
+      <div class="heatmap" id="heatmap"></div>
+
+      <div class="legend">
+        <span><span class="lg lg-mastered"></span> متقن</span>
+        <span><span class="lg lg-good"></span> جيد</span>
+        <span><span class="lg lg-forgot"></span> نسيت</span>
+        <span><span class="lg lg-empty"></span> لم يصنَّف</span>
+      </div>
+
+      <div class="storage-note">
+        💾 كل بياناتك محفوظة محلياً في متصفحك تلقائياً (localStorage). للأمان من فقد البيانات عند تغيير المتصفح أو الجهاز، استخدم زر <b>التصدير</b> أدناه بشكل دوري.
+      </div>
+
+      <div class="data-actions">
+        <button class="btn btn-ghost" id="export-data">⬇️ تصدير بياناتي</button>
+        <button class="btn btn-ghost" id="import-data">⬆️ استيراد</button>
+        <input type="file" id="import-file" accept=".json" hidden>
+        <button class="btn btn-danger" id="reset-data">🗑️ مسح البيانات</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WIRD VIEW ===================== -->
+  <section class="view view-wird" id="view-wird">
+    <div class="centered-panel">
+      <h2>🌙 الورد اليومي</h2>
+      <p class="panel-sub">اختر وحدة الورد (آيات / أجزاء / أرباع / سور) وعددها اليومي، وستظهر وحدة واحدة في كل مرة. اضغط <b>تم</b> للانتقال للوحدة التالية.</p>
+
+      <div class="wird-type-tabs">
+        <button class="wtype-btn active" data-wtype="ayahs">📿 آيات</button>
+        <button class="wtype-btn" data-wtype="juz">📚 أجزاء (30)</button>
+        <button class="wtype-btn" data-wtype="rub">🟫 أرباع (240)</button>
+        <button class="wtype-btn" data-wtype="surah">📖 سور كاملة</button>
+      </div>
+
+      <div class="wird-config">
+        <div id="wird-per-day-wrap">
+          <label>العدد يومياً
+            <input type="number" id="wird-per-day" min="1" max="50" value="5" class="num-input full">
+          </label>
+        </div>
+
+        <div class="wird-start-fields" data-show-for="ayahs">
+          <label>سورة البداية
+            <select id="wird-start-surah" class="select-control"></select>
+          </label>
+          <label>آية البداية
+            <select id="wird-start-ayah" class="select-control"></select>
+          </label>
+        </div>
+
+        <div class="wird-start-fields" data-show-for="juz" hidden>
+          <label>الجزء (1 - 30)
+            <input type="number" id="wird-start-juz" min="1" max="30" value="1" class="num-input full">
+          </label>
+        </div>
+
+        <div class="wird-start-fields" data-show-for="rub" hidden>
+          <label>الربع (1 - 240)
+            <input type="number" id="wird-start-rub" min="1" max="240" value="1" class="num-input full">
+          </label>
+          <p class="hint-text">كل حزب 4 أرباع، والجزء حزبان (8 أرباع).</p>
+        </div>
+
+        <div class="wird-start-fields" data-show-for="surah" hidden>
+          <label>السورة
+            <select id="wird-start-surah-only" class="select-control"></select>
+          </label>
+          <p class="hint-text">⚠️ مناسب للسور القصيرة. السور الطويلة (مثل البقرة 286 آية) قد تتطلب أكثر من يوم.</p>
+        </div>
+
+        <button class="btn btn-primary" id="wird-save">حفظ وتوليد ورد جديد</button>
+      </div>
+
+      <div class="storage-note">
+        💾 <b>تنبيه:</b> كل بياناتك (الورد، التقييمات، الإعدادات) محفوظة محلياً في متصفحك تلقائياً ولا تُرسَل لأي خادم. تبقى محفوظة حتى لو أغلقت الجهاز، ولن تُفقد إلا إذا مسحت بيانات المتصفح.
+      </div>
+
+      <div class="wird-today">
+        <div class="wird-progress-row">
+          <h3>ورد اليوم</h3>
+          <span class="wird-progress" id="wird-progress"></span>
+        </div>
+        <div id="wird-content"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="app-footer">
+  <p>صُنع لخدمة كتاب الله — البيانات من <a href="https://api.alquran.cloud" target="_blank" rel="noopener">AlQuran Cloud</a> والتلاوات من <a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah</a></p>
+</footer>
+
+<audio id="ayah-audio" preload="none"></audio>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
